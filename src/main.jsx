@@ -22,6 +22,7 @@ import WorkshopPage from './pages/WorkshopPage.jsx';
 import BookingPage from './pages/BookingPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import ParticipantsPage from './pages/ParticipantsPage.jsx';
+import MembersPage from './pages/MembersPage.jsx';
 
 // Custom component to handle scrolling to top on route change
 const ScrollToTop = () => {
@@ -56,6 +57,12 @@ const RootComponent = () => (
               <ParticipantsPage />
             </RequireAdmin>
           } />
+      <Route  path="/mitglieder" element={
+          <RequireAdmin>
+            <MembersPage />
+          </RequireAdmin>
+        }
+      />
       <Route path="*" element={<App />} />
     </Routes>
     </AuthProvider>

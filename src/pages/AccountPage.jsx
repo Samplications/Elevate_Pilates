@@ -289,9 +289,15 @@ const AccountPage = () => {
                 </StatCard> */}
               </StatsGrid>
                 {member?.role === "admin" && (
+                  <>
                   <div>
                     <RouterLink to="/course-participants">Participants Overview</RouterLink>
+                    
                   </div>
+                  <div>
+                    <RouterLink to="/mitglieder">Members Overview</RouterLink>
+                  </div>
+                  </>
                 )}
               <SignOutBtn onClick={() => signOut()}>Abmelden</SignOutBtn>
             </CardInner>
