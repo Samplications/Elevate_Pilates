@@ -10,7 +10,7 @@ import workshop1Img from "../assets/workshops/8thAugust.webp";
 import workshop2Img from "../assets/workshops/29thAugust.webp";
 import workshop3Img from "../assets/workshops/19thSeptember.webp";
 import workshop4Img from "../assets/workshops/17thOctober.webp";
-import workshop5Img from "../assets/workshops/14thNovember.webp";
+import workshop5Img from "../assets/workshops/28thNovember.webp";
 import workshop6Img from "../assets/workshops/5thDecember.webp";
 
 // const stripePromise = loadStripe('pk_live_51To8QtE6CvSzgu1PoEgwTueIkqM8HHSRsfAuytJWJkug6sSYX2n7bfuUeqDroGVTfa5RQuiS7sgqdYg6gJLAvn4g00hfIjw515');
@@ -434,7 +434,7 @@ const WorkshopPage = () => {
     { id: 2, title: 'Workshop 2: Stability & Balance', subtitle: 'Für alle Levels', date: '29.08.2026 11:30', price: 65, description: 'Gemeinsam erarbeiten wir mit ausgewählten Übungen deine Stabilität und Balance auf der Matte. Finde Kraft aus deiner tiefen Mitte und lerne, wie du sie gemeinsam mit deiner Atmung für eine kontrollierte Ausführung der Übungen nutzen kannst.', image: workshop2Img },
     { id: 3, title: 'Workshop 3: Core & Pelvic Floor', subtitle: 'Für alle Levels', date: '19.09.2026 11:30', price: 65, description: 'Unser Powerhouse und Beckenboden arbeiten enger zusammen, als dir vielleicht bewusst ist. Im Einklang mit unserer Atmung können wir unseren Beckenboden stabilisieren, mobilisieren und stärken – für kontrolliertere Bewegung und einen nachhaltig gesunden Körper.', image: workshop3Img },
     { id: 4, title: 'Workshop 4: Mobility & Flexibility', subtitle: 'Für alle Levels', date: '17.10.2026 11:30', price: 65, description: 'In diesem Part entwickeln wir ein noch feineres Körpergefühl und arbeiten gezielt an der Mobilität deiner Gelenke sowie deiner Flexibilität. Erlerne, wie du deine Hüfte, Beine oder Wirbelsäule gezielt mobilisieren und deine Flexibilität erweitern kannst – unabhängig davon, ob du noch ganz am Anfang stehst oder deine bisherigen Fähigkeiten ausbauen möchtest.', image: workshop4Img },
-    { id: 5, title: 'Workshop 5: Alignment & Refinement', subtitle: 'Für alle Levels', date: '14.11.2026 11:30', price: 65, description: 'Ganz nach dem Prinzip: Qualität vor Quantität. Anhand ausgewählter Übungen entwickelst du eine noch präzisere Mind-Muscle-Connection sowie ein feineres Körpergefühl und mehr Kontrolle über deine Bewegungen.', image: workshop5Img },
+    { id: 5, title: 'Workshop 5: Alignment & Refinement', subtitle: 'Für alle Levels', date: '28.11.2026 11:30', price: 65, description: 'Ganz nach dem Prinzip: Qualität vor Quantität. Anhand ausgewählter Übungen entwickelst du eine noch präzisere Mind-Muscle-Connection sowie ein feineres Körpergefühl und mehr Kontrolle über deine Bewegungen.', image: workshop5Img },
     { id: 6, title: 'Workshop 6: Advancing on the Mat', subtitle: 'Ideal für Erfahrene & Fortgeschrittene', date: '05.12.2026 11:30', price: 65, description: 'Im letzten Part der <i>Elevate Series</i> ist deine Gelegenheit, deine Skills auf der Matte auf das nächste Level zu bringen. Eventuell hast du dich bisher nicht getraut oder wusstest nicht genau, wie du sicher und kontrolliert den Schwierigkeitsgrad einer Übung erhöhst. Mit meiner Unterstützung gewinnst du das nötige Vertrauen und die Technik, um anspruchsvollere Übungen sicher und kontrolliert auszuführen.', image: workshop6Img },
   ];
 
