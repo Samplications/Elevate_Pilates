@@ -212,7 +212,7 @@ const AuthForm = ({ onLoginSuccess }: AuthFormProps) => {
 
   try {
     if (mode === 'login') {
-      const { error } = await signIn(email, password);
+      const { error } = await signIn(email.trim(), password.trim());
       if (error) throw error;
       onLoginSuccess?.();
     } else if (mode === 'register') {

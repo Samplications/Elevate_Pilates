@@ -90,7 +90,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [fetchRole]);
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password: password.trim() });
     return { error: error as Error | null };
   };
 
@@ -104,8 +104,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 ) => {
   // Sign up the user
   const { error: authError, data: authData } = await supabase.auth.signUp({
-    email,
-    password,
+    email: email.trim().toLowerCase(),
+    password: password.trim(),
   });
 
   if (authError) {
