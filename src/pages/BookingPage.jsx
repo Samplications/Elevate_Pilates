@@ -405,7 +405,6 @@ const BookingPage = () => {
         .lt("course_time", formattedNextWeek)
         .order("course_time", { ascending: true });
 
-        console.log(data);
       return data ?? [];
     },
   });
