@@ -218,7 +218,7 @@ const AuthForm = ({ onLoginSuccess }: AuthFormProps) => {
     } else if (mode === 'register') {
       const { error } = await signUp(email, password, firstName, lastName, phoneNr, bday);
       if (error) throw error;
-      setSuccess('Registrierung erfolgreich! Bitte überprüfe Dein E-Mail-Postfach.');
+      setSuccess('Registrierung erfolgreich! Bitte überprüfe dein E-Mail-Postfach und gegebenenfalls deinen Spam-Ordner.');
     } else if (mode === 'reset') {
       const { error } = await resetPassword(email);
       if (error) throw error;
