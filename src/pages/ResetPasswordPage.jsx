@@ -314,7 +314,7 @@ const ResetPasswordPage = () => {
                       Dieser Link ist ungültig oder abgelaufen. Bitte fordere
                       über die Login-Seite einen neuen Link zum Zurücksetzen an.
                     </InfoText>
-                    <BackLink to="/konto">Zurück zum Login</BackLink>
+                    {/* <BackLink to="/konto">Zurück zum Login</BackLink> */}
                   </>
                 )}
               </CardInner>

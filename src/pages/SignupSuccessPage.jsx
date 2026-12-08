@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Link as RouterLink } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -99,6 +99,25 @@ const BookLink = styled(RouterLink)`
 `;
 
 const SignupSuccessPage = () => {
+
+    // Supabase appends error params to the URL when the confirmation
+  // link is invalid or has expired, e.g.
+  // /willkommen#error=access_denied&error_code=otp_expired&error_description=...
+  const [linkExpired, setLinkExpired] = useState(false);
+
+  useEffect(() => {
+    const hash = new URLSearchParams(
+      window.location.hash.startsWith("#")
+        ? window.location.hash.slice(1)
+        : window.location.search,
+    );
+    if (hash.get("error") === "access_denied") {
+      setLinkExpired(true);
+      // Clean the error params out of the URL
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
+
   return (
     <>
       <Helmet>
@@ -114,20 +133,32 @@ const SignupSuccessPage = () => {
       <PageDiv>
         <ContainerDiv>
           <SectionTitle>
-            <ElevateSpan>Willkommen!</ElevateSpan>
+            <ElevateSpan>{linkExpired ? "Oops!" : "Willkommen!"}</ElevateSpan>
           </SectionTitle>
           <GridDiv>
             <OuterCard>
               <CardInner>
-                <MessageText>
-                  Vielen Dank für deine Anmeldung! Dein Konto ist jetzt
-                  verifiziert und du bist eingeloggt.
+                {linkExpired ? (
+                    <>                    
+                    <MessageText>
+                  Anscheinend ist Ihr Link abgelaufen. Bitte versuchen Sie, einen neuen anzufordern.
                 </MessageText>
-                <MessageText>
-                  Um einen Kurs zu buchen,{" "}
-                  {/* <RouterLink to="/kurse-buchen">klicke hier</RouterLink>. */}
-                </MessageText>
-                <BookLink to="/kurse-buchen">klicke hier</BookLink>
+                <BookLink to="/account">klicke hier</BookLink>
+                </>
+
+                  ) : (
+                 <>
+                    <MessageText>
+                    Vielen Dank für deine Anmeldung! Dein Konto ist jetzt
+                    verifiziert und du bist eingeloggt.
+                    </MessageText>
+                    <MessageText>
+                    Um einen Kurs zu buchen,{" "}
+                    {/* <RouterLink to="/kurse-buchen">klicke hier</RouterLink>. */}
+                    </MessageText>
+                    <BookLink to="/kurse-buchen">klicke hier</BookLink>
+                </>
+                )}
               </CardInner>
             </OuterCard>
           </GridDiv>
