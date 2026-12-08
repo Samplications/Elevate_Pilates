@@ -141,7 +141,7 @@ const SignupSuccessPage = () => {
                 {linkExpired ? (
                     <>                    
                     <MessageText>
-                  Anscheinend ist Ihr Link abgelaufen. Bitte versuchen Sie, einen neuen anzufordern.
+                        Dieser link ist bereits abgelaufen. Verwende deine Login-Daten, um dich anzumelden oder registriere dich erneut.
                 </MessageText>
                 <BookLink to="/account">klicke hier</BookLink>
                 </>
