@@ -54,7 +54,7 @@ const RootComponent = () => (
       <Route exact path="/workshops" element={<WorkshopPage />} />
       <Route exact path="/kurse-buchen" element={<BookingPage />} />
       <Route exact path="/account" element={<AccountPage />} />
-      <Route exact path="/wilkommen" element={<SignupSuccessPage />} />
+      <Route exact path="/willkommen" element={<SignupSuccessPage />} />
       <Route exact path="/passwort-zuruecksetzen" element={<ResetPasswordPage />} />
       <Route exact path="/course-participants" element={
             <RequireAdmin>
