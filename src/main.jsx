@@ -24,6 +24,7 @@ import AccountPage from './pages/AccountPage.jsx';
 import ParticipantsPage from './pages/ParticipantsPage.jsx';
 import MembersPage from './pages/MembersPage.jsx';
 import SignupSuccessPage from './pages/SignupSuccessPage.jsx';
+import ResetPasswordPage from './pages/ResetPasswordPage.jsx';
 
 // Custom component to handle scrolling to top on route change
 const ScrollToTop = () => {
@@ -53,7 +54,8 @@ const RootComponent = () => (
       <Route exact path="/workshops" element={<WorkshopPage />} />
       <Route exact path="/kurse-buchen" element={<BookingPage />} />
       <Route exact path="/account" element={<AccountPage />} />
-      <Route exact path="/signed-up" element={<SignupSuccessPage />} />
+      <Route exact path="/wilkommen" element={<SignupSuccessPage />} />
+      <Route exact path="/passwort-zuruecksetzen" element={<ResetPasswordPage />} />
       <Route exact path="/course-participants" element={
             <RequireAdmin>
               <ParticipantsPage />

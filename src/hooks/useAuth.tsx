@@ -20,7 +20,7 @@ interface AuthContextType {
     birthday?: string
   ) => Promise<{ error: Error | null }>,
   signOut: () => Promise<void>;
-  signInWithMicrosoft: () => Promise<{ error: Error | null }>;
+  //signInWithMicrosoft: () => Promise<{ error: Error | null }>;
   resetPassword: (email: string) => Promise<{ error: Error | null }>;
 }
 
@@ -40,7 +40,7 @@ const AuthContext = createContext<AuthContextType>({
     _birthday?: string
   ) => ({ error: null }),
   signOut: async () => {},
-  signInWithMicrosoft: async () => ({ error: null }),
+  //signInWithMicrosoft: async () => ({ error: null }),
   resetPassword: async (_email: string) => ({ error: null }),
 });
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -106,6 +106,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const { error: authError, data: authData } = await supabase.auth.signUp({
     email: email.trim().toLowerCase(),
     password: password.trim(),
+    options: {
+      emailRedirectTo: "https://elevate-pilates.de/willkommen",
+    },
   });
 
   if (authError) {
@@ -149,26 +152,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const signInWithMicrosoft = async () => {
-    if (typeof window === "undefined") {
-      return { error: new Error("window is not available") };
-    }
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "azure",
-      options: {
-        scopes: "openid profile email",
-        redirectTo: window.location.origin,
-      },
-    });
-    return { error: error as Error | null };
-  };
+  // const signInWithMicrosoft = async () => {
+  //   if (typeof window === "undefined") {
+  //     return { error: new Error("window is not available") };
+  //   }
+  //   const { error } = await supabase.auth.signInWithOAuth({
+  //     provider: "azure",
+  //     options: {
+  //       scopes: "openid profile email",
+  //       redirectTo: window.location.origin,
+  //     },
+  //   });
+  //   return { error: error as Error | null };
+  // };
 
    const resetPassword = async (email: string) => {
     if (typeof window === "undefined") {
       return { error: new Error("window is not available") };
     }
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`, // TODO adjust to your actual reset-password route
+      redirectTo: "https://elevate-pilates.de/passwort-zuruecksetzen",
     });
     return { error: error as Error | null };
   };
@@ -184,7 +187,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signIn,
         signUp,
         signOut,
-        signInWithMicrosoft,
+        //signInWithMicrosoft,
         resetPassword,
       }}
     >
