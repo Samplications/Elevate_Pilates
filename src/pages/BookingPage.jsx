@@ -395,7 +395,7 @@ const BookingPage = () => {
     queryFn: async () => {
       const today = new Date().toISOString();
       const nextWeek = new Date(today);
-      nextWeek.setDate(nextWeek.getDate() + 30); // Add 9 days
+      nextWeek.setDate(nextWeek.getDate() + 17); // Add 9 days
       const formattedNextWeek = nextWeek.toISOString(); // Format as YYYY-MM-DD
 
       const { data } = await supabase
