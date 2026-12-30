@@ -6,12 +6,12 @@ import styled from 'styled-components';
 // import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import emailjs from '@emailjs/browser';
 
-import workshop1Img from "../assets/workshops/8thAugust.webp";
-import workshop2Img from "../assets/workshops/29thAugust.webp";
-import workshop3Img from "../assets/workshops/19thSeptember.webp";
-import workshop4Img from "../assets/workshops/17thOctober.webp";
-import workshop5Img from "../assets/workshops/28thNovember.webp";
-import workshop6Img from "../assets/workshops/5thDecember.webp";
+import workshop1Img from "../assets/workshops/Workshop1.webp";
+import workshop2Img from "../assets/workshops/Workshop2.webp";
+import workshop3Img from "../assets/workshops/Workshop3.webp";
+import workshop4Img from "../assets/workshops/Workshop4.webp";
+import workshop5Img from "../assets/workshops/Workshop5.webp";
+import workshop6Img from "../assets/workshops/Workshop6.webp";
 
 // const stripePromise = loadStripe('pk_live_51To8QtE6CvSzgu1PoEgwTueIkqM8HHSRsfAuytJWJkug6sSYX2n7bfuUeqDroGVTfa5RQuiS7sgqdYg6gJLAvn4g00hfIjw515');
 
@@ -430,7 +430,7 @@ const WorkshopPage = () => {
   // const [intentLoading, setIntentLoading] = useState(false); // For stripe
 
   const workshops = [
-    { id: 1, title: 'Workshop 1: The Foundation', subtitle: 'Ideal für Einsteiger', date: '08.08.2026 11:30', price: 65, description: 'In dem ersten Part der <i>Elevate Series</i> lernst du die essenziellen Grundlagen des Pilates kennen und entwickelst ein solides Fundament für deine weitere Praxis – in deiner nächsten Class oder zu Hause. Gemeinsam legen wir die Basis – von der Atmung über die Aktivierung deines Powerhouses bis hin zu den Foundations der Contrology.', image: workshop1Img },
+    { id: 1, title: 'Workshop 1: The Foundation', subtitle: 'Ideal für Einsteiger', date: '30.01.2027 11:00', price: 65, description: 'In dem ersten Part der <i>Elevate Series</i> lernst du die essenziellen Grundlagen des Pilates kennen und entwickelst ein solides Fundament für deine weitere Praxis – in deiner nächsten Class oder zu Hause. Gemeinsam legen wir die Basis – von der Atmung über die Aktivierung deines Powerhouses bis hin zu den Foundations der Contrology.', image: workshop1Img },
     { id: 2, title: 'Workshop 2: Stability & Balance', subtitle: 'Für alle Levels', date: '29.08.2026 11:30', price: 65, description: 'Gemeinsam erarbeiten wir mit ausgewählten Übungen deine Stabilität und Balance auf der Matte. Finde Kraft aus deiner tiefen Mitte und lerne, wie du sie gemeinsam mit deiner Atmung für eine kontrollierte Ausführung der Übungen nutzen kannst.', image: workshop2Img },
     { id: 3, title: 'Workshop 3: Core & Pelvic Floor', subtitle: 'Für alle Levels', date: '19.09.2026 11:30', price: 65, description: 'Unser Powerhouse und Beckenboden arbeiten enger zusammen, als dir vielleicht bewusst ist. Im Einklang mit unserer Atmung können wir unseren Beckenboden stabilisieren, mobilisieren und stärken – für kontrolliertere Bewegung und einen nachhaltig gesunden Körper.', image: workshop3Img },
     { id: 4, title: 'Workshop 4: Mobility & Flexibility', subtitle: 'Für alle Levels', date: '17.10.2026 11:30', price: 65, description: 'In diesem Part entwickeln wir ein noch feineres Körpergefühl und arbeiten gezielt an der Mobilität deiner Gelenke sowie deiner Flexibilität. Erlerne, wie du deine Hüfte, Beine oder Wirbelsäule gezielt mobilisieren und deine Flexibilität erweitern kannst – unabhängig davon, ob du noch ganz am Anfang stehst oder deine bisherigen Fähigkeiten ausbauen möchtest.', image: workshop4Img },
@@ -501,6 +501,8 @@ const WorkshopPage = () => {
               <ElevateSpan>Elevate</ElevateSpan> Series
             </SectionTitle>
 
+            
+
             <CardDiv>
               {workshops.map((workshop) => {
                 const workshopDate = new Date(workshop.date.replace(/(\d+)\.(\d+)\.(\d+)/, '$3-$2-$1'));
@@ -517,7 +519,7 @@ const WorkshopPage = () => {
                           onClick={() => !isPastDate && handleRegister(workshop)}
                           disabled={isPastDate}
                         >
-                          {isPastDate ? "Vergangen" : `Anmelden für €${workshop.price}`}
+                          {isPastDate ? "Coming soon" : `Anmelden für €${workshop.price}`}
                         </RegisterButton>
                       </div>
                       <ImgDiv src={workshop.image} alt={workshop.title} />
